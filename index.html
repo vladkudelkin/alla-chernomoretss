@@ -29,20 +29,21 @@ html{scroll-behavior:smooth;font-size:16px}
 body{background:var(--black);color:var(--gold-light);font-family:'Raleway',sans-serif;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
-/* NOISE */
 .noise{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
-/* LOADER */
 #loader{position:fixed;inset:0;z-index:99999;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
 #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .loader-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.12em;margin-bottom:24px}
 .loader-bar{width:160px;height:1px;background:rgba(201,168,76,0.12);position:relative;overflow:hidden}
 .loader-progress{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,transparent,var(--gold-light),var(--gold));animation:loadProgress 1.6s ease forwards}
 @keyframes loadProgress{from{width:0}to{width:100%}}
-/* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;backdrop-filter:blur(20px);background:rgba(4,8,10,0.75);border-bottom:1px solid rgba(201,168,76,0.07);transition:all .4s ease}
 nav.scrolled{padding:12px 20px;background:rgba(4,8,10,0.96);box-shadow:0 4px 40px rgba(0,0,0,0.5)}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.08em}
 .nav-links{display:none}
+.lang-switcher{display:flex;gap:4px;margin-right:12px}
+.lang-btn{background:transparent;border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:5px 9px;font-family:'Raleway',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--white-dim);cursor:pointer;transition:all .25s}
+.lang-btn:hover{color:var(--gold-light);border-color:var(--gold)}
+.lang-btn.active{background:var(--gold);color:var(--black);border-color:var(--gold)}
 @media(min-width:1025px){
 nav{padding:20px 60px}
 nav.scrolled{padding:14px 60px}
@@ -55,7 +56,6 @@ nav.scrolled{padding:14px 60px}
 }
 .nav-cta{padding:9px 20px;border:1px solid rgba(201,168,76,0.3);border-radius:50px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);transition:all .3s;background:transparent;font-family:'Raleway',sans-serif;cursor:pointer;white-space:nowrap}
 .nav-cta:hover{background:var(--gold);color:var(--black);border-color:var(--gold);box-shadow:0 0 28px rgba(201,168,76,0.3)}
-/* HERO */
 #hero{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 #hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(20,80,61,0.5) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 20%,rgba(201,168,76,0.06) 0%,transparent 60%);z-index:1}
 .hero-img-wrap{position:relative;z-index:2;width:100%;order:1}
@@ -66,11 +66,11 @@ nav.scrolled{padding:14px 60px}
 .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,12vw,5rem);font-weight:700;line-height:1.05;letter-spacing:.01em;background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:slideUp .9s ease .5s forwards}
 .hero-sub{font-size:clamp(.82rem,3.5vw,.96rem);font-weight:300;line-height:1.85;color:var(--white-dim);margin-top:14px;max-width:520px;opacity:0;animation:slideUp .9s ease .8s forwards}
 .hero-btns{display:flex;flex-direction:column;gap:12px;margin-top:28px;opacity:0;animation:slideUp .9s ease 1.1s forwards}
-.btn-primary{padding:14px 30px;background:linear-gradient(135deg,var(--gold-bright),var(--gold),#8a6010);border:none;border-radius:50px;font-family:'Raleway',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--black);cursor:pointer;transition:all .35s;box-shadow:0 6px 24px rgba(201,168,76,0.3);position:relative;overflow:hidden;white-space:nowrap}
+.btn-primary{padding:14px 30px;background:linear-gradient(135deg,var(--gold-bright),var(--gold),#8a6010);border:none;border-radius:50px;font-family:'Raleway',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--black);cursor:pointer;transition:all .35s;box-shadow:0 6px 24px rgba(201,168,76,0.3);position:relative;overflow:hidden;white-space:nowrap;text-decoration:none;display:inline-block}
 .btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:translateX(-100%);transition:transform .5s}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,0.4)}
 .btn-primary:hover::after{transform:translateX(100%)}
-.btn-ghost{padding:14px 30px;background:transparent;border:1px solid rgba(201,168,76,0.35);border-radius:50px;font-family:'Raleway',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);cursor:pointer;transition:all .35s}
+.btn-ghost{padding:14px 30px;background:transparent;border:1px solid rgba(201,168,76,0.35);border-radius:50px;font-family:'Raleway',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);cursor:pointer;transition:all .35s;text-decoration:none;display:inline-block}
 .btn-ghost:hover{border-color:var(--gold);background:var(--gold-glow);transform:translateY(-2px)}
 @media(min-width:768px){
 #hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 0 80px 80px;min-height:100vh}
@@ -80,13 +80,11 @@ nav.scrolled{padding:14px 60px}
 .hero-btns{flex-direction:row;gap:16px;margin-top:36px}
 .btn-primary,.btn-ghost{padding:16px 36px;font-size:.8rem}
 }
-/* MARQUEE */
 .marquee-strip{position:relative;z-index:2;background:linear-gradient(90deg,var(--emerald-dark),var(--emerald-mid),var(--emerald-dark));padding:14px 0;overflow:hidden}
 .marquee-track{display:flex;gap:48px;animation:marquee 28s linear infinite;white-space:nowrap}
 .marquee-item{display:flex;align-items:center;gap:14px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;flex-shrink:0}
 .marquee-item::after{content:'✦';color:rgba(201,168,76,0.4);font-size:.52rem}
 @keyframes marquee{to{transform:translateX(-50%)}}
-/* SECTIONS */
 .section-wrap{position:relative;z-index:2;padding:70px 20px;max-width:1200px;margin:0 auto}
 @media(min-width:768px){.section-wrap{padding:100px 40px}}
 @media(min-width:1025px){.section-wrap{padding:120px 80px}}
@@ -96,14 +94,12 @@ nav.scrolled{padding:14px 60px}
 .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,7vw,3.6rem);font-weight:700;line-height:1.1}
 .section-title span{background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .section-desc{max-width:560px;margin:14px auto 0;font-size:.88rem;line-height:1.9;color:var(--white-dim);font-weight:300}
-/* DIVIDERS */
 .divider{position:relative;z-index:2;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.2),transparent)}
 .ornament{position:relative;z-index:2;text-align:center;padding:14px 0}
 .ornament::before,.ornament::after{content:'';position:absolute;top:50%;width:calc(50% - 32px);height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.18))}
 .ornament::before{left:0}
 .ornament::after{right:0;background:linear-gradient(90deg,rgba(201,168,76,0.18),transparent)}
 .ornament span{font-size:.72rem;color:var(--gold-dim);letter-spacing:.4em;position:relative}
-/* ABOUT */
 .about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
 @media(min-width:768px){.about-grid{grid-template-columns:1fr 1fr;gap:70px}}
 .about-img-wrap{position:relative}
@@ -115,7 +111,6 @@ nav.scrolled{padding:14px 60px}
 .about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,5.5vw,2.8rem);font-weight:700;line-height:1.15;margin-bottom:20px}
 .about-text h2 em{font-style:italic;font-weight:300;color:var(--gold-light)}
 .about-text p{font-size:.88rem;line-height:1.9;color:var(--white-dim);margin-bottom:16px;font-weight:300}
-/* WHO NOT / WHO LOOKING */
 .two-col{display:grid;grid-template-columns:1fr;gap:24px}
 @media(min-width:768px){.two-col{grid-template-columns:1fr 1fr;gap:36px}}
 .neg-card{background:rgba(20,30,25,0.6);border:1px solid rgba(201,168,76,0.08);border-radius:20px;padding:28px 24px;backdrop-filter:blur(12px)}
@@ -126,7 +121,6 @@ nav.scrolled{padding:14px 60px}
 .check-list li{font-size:.86rem;line-height:1.7;color:var(--white-dim);display:flex;align-items:flex-start;gap:10px}
 .check-list.neg li::before{content:'✕';color:rgba(220,80,80,0.7);font-size:.72rem;margin-top:3px;flex-shrink:0}
 .check-list.pos li::before{content:'✦';color:var(--gold);font-size:.62rem;margin-top:4px;flex-shrink:0}
-/* BRAND */
 .brand-box{background:var(--glass);border:1px solid rgba(201,168,76,0.1);border-radius:24px;padding:40px 28px;backdrop-filter:blur(16px);max-width:800px;margin:0 auto;text-align:center}
 .brand-logo-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,3rem);font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
 .brand-tagline{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
@@ -135,14 +129,12 @@ nav.scrolled{padding:14px 60px}
 .brand-stat{text-align:center}
 .brand-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--gold-light);line-height:1}
 .brand-stat span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:.75}
-/* PRODUCTS */
 .products-grid{display:grid;grid-template-columns:1fr;gap:10px;max-width:700px;margin:0 auto}
 @media(min-width:500px){.products-grid{grid-template-columns:1fr 1fr}}
 .prod-item{background:var(--glass);border:none;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px;transition:all .35s;backdrop-filter:blur(10px)}
 .prod-item:hover{background:rgba(20,80,61,0.55);transform:translateX(4px)}
 .prod-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:rgba(201,168,76,0.3);line-height:1;flex-shrink:0;width:30px}
 .prod-name{font-size:.86rem;line-height:1.5;color:var(--gold-light);font-weight:400}
-/* COUNTRIES */
 .countries-layout{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;max-width:1040px;margin:0 auto}
 @media(min-width:768px){.countries-layout{grid-template-columns:1fr 1.15fr;gap:48px}}
 .countries-img{position:relative}
@@ -153,7 +145,6 @@ nav.scrolled{padding:14px 60px}
 @media(min-width:600px){.countries-grid{grid-template-columns:repeat(3,1fr)}}
 .country-item{font-size:.84rem;color:var(--white-dim);display:flex;align-items:center;gap:8px;padding:6px 0}
 .country-item::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.6;flex-shrink:0}
-/* FINANCIAL */
 .finance-grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:600px){.finance-grid{grid-template-columns:repeat(3,1fr)}}
 .finance-card{background:var(--glass);border:none;border-radius:18px;padding:28px 22px;backdrop-filter:blur(14px);transition:all .4s;position:relative;overflow:hidden}
@@ -163,7 +154,6 @@ nav.scrolled{padding:14px 60px}
 .finance-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#8a6010);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.2rem;box-shadow:0 6px 18px rgba(201,168,76,0.25)}
 .finance-card h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--gold-light);margin-bottom:8px}
 .finance-card p{font-size:.84rem;line-height:1.75;color:var(--white-dim)}
-/* COOPERATION FORMATS */
 .formats-wrap{display:grid;grid-template-columns:1fr;gap:20px;max-width:820px;margin:0 auto}
 @media(min-width:700px){.formats-wrap{grid-template-columns:1fr 1fr}}
 .format-block{border-radius:22px;padding:34px 28px;position:relative;overflow:hidden;transition:transform .4s}
@@ -179,7 +169,6 @@ nav.scrolled{padding:14px 60px}
 .format-btn.gold-btn{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--black);box-shadow:0 8px 24px rgba(201,168,76,0.3)}
 .format-btn.ghost-btn{background:transparent;border:1px solid rgba(201,168,76,0.4);color:var(--gold-light)}
 .format-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,168,76,0.35)}
-/* WHO INTERESTED */
 .who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:600px){.who-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.who-grid{grid-template-columns:repeat(5,1fr)}}
@@ -188,7 +177,6 @@ nav.scrolled{padding:14px 60px}
 .who-emoji{font-size:1.6rem;margin-bottom:10px}
 .who-item h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--gold-light);margin-bottom:4px}
 .who-item span{font-size:.72rem;color:var(--gold);letter-spacing:.08em}
-/* CTA BANNER */
 #cta-banner{position:relative;z-index:2;padding:80px 24px;background:linear-gradient(135deg,var(--emerald-dark) 0%,rgba(20,80,61,0.7) 50%,var(--emerald-dark) 100%);overflow:hidden}
 #cta-banner::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.07) 0%,transparent 70%);animation:pulseGlow 4s ease-in-out infinite}
 .cta-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:40px;align-items:center;max-width:1000px;margin:0 auto}
@@ -208,39 +196,6 @@ nav.scrolled{padding:14px 60px}
 .cta-btns{flex-direction:row;justify-content:flex-start}
 }
 @media(min-width:480px) and (max-width:767px){.cta-btns{flex-direction:row;justify-content:center}}
-/* PAGE 2 FORM */
-#page2{display:none;min-height:100vh;background:#fff}
-#page2.active{display:block}
-#page2.anim-in{animation:pageIn .5s ease forwards}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#page1.hidden{display:none!important}
-.form-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(13,59,46,0.1);box-shadow:0 2px 20px rgba(0,0,0,0.06)}
-.form-nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:#0D3B2E;letter-spacing:.08em}
-.form-back-btn{background:transparent;border:1px solid rgba(13,59,46,0.25);border-radius:50px;color:#0D3B2E;font-family:'Raleway',sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:9px 20px;transition:all .3s}
-.form-back-btn:hover{background:#0D3B2E;color:#fff}
-.form-page-wrap{max-width:720px;margin:0 auto;padding:100px 20px 80px}
-.form-hero-img{width:100%;max-height:380px;object-fit:cover;object-position:top;border-radius:20px;margin-bottom:32px;box-shadow:0 20px 60px rgba(0,0,0,0.12)}
-.form-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,6vw,2.8rem);font-weight:700;text-align:center;margin-bottom:8px;color:#0D3B2E;line-height:1.2}
-.form-page-title span{color:var(--emerald-bright)}
-.form-page-sub{text-align:center;font-size:.9rem;color:#4a7a68;margin-bottom:40px;line-height:1.7}
-.anketa-form{display:flex;flex-direction:column;gap:20px}
-.form-field{display:flex;flex-direction:column;gap:7px}
-.form-field label{font-size:.84rem;font-weight:600;color:#1a3d2e;letter-spacing:.02em;line-height:1.5}
-.form-field .req{color:#C9A84C}
-.form-field input,.form-field textarea{background:#f7faf8;border:1.5px solid rgba(13,59,46,0.15);border-radius:12px;padding:13px 16px;font-family:'Raleway',sans-serif;font-size:.88rem;color:#1a3d2e;outline:none;transition:border-color .3s,background .3s;resize:vertical;width:100%;box-sizing:border-box}
-.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(13,59,46,0.3)}
-.form-field input:focus,.form-field textarea:focus{border-color:var(--emerald-bright);background:#fff;box-shadow:0 0 0 3px rgba(26,107,82,0.08)}
-.form-submit-btn{margin-top:8px;padding:17px 44px;background:linear-gradient(135deg,#1A6B52,#0D3B2E);border:none;border-radius:50px;font-family:'Raleway',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;cursor:pointer;transition:all .35s;box-shadow:0 10px 32px rgba(13,59,46,0.25);align-self:center;width:100%;max-width:340px}
-.form-submit-btn:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(13,59,46,0.35)}
-.form-submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.form-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(13,59,46,0.15),transparent);margin:8px 0}
-.form-success{display:none;text-align:center;padding:60px 20px}
-.form-success.show{display:block}
-.form-success-icon{font-size:3rem;margin-bottom:20px}
-.form-success h3{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#0D3B2E;margin-bottom:12px}
-.form-success p{font-size:.9rem;color:#4a7a68;line-height:1.75}
-@media(max-width:767px){.form-page-wrap{padding:80px 16px 60px}}
-/* FOOTER */
 footer{position:relative;z-index:2;background:var(--black);border-top:1px solid rgba(255,255,255,0.04);padding:60px 20px 32px}
 @media(min-width:768px){footer{padding:80px 40px 40px}}
 @media(min-width:1025px){footer{padding:80px 80px 40px}}
@@ -259,16 +214,13 @@ footer{position:relative;z-index:2;background:var(--black);border-top:1px solid 
 .footer-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;color:rgba(255,255,255,0.22);text-align:center}
 @media(min-width:600px){.footer-bottom{flex-direction:row;justify-content:space-between}}
 .footer-bottom .gold{color:var(--gold)}
-/* REVEAL */
 .reveal,.reveal-left,.reveal-right{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .reveal-left{transform:translateX(-28px)}
 .reveal-right{transform:translateX(28px)}
 .reveal.visible,.reveal-left.visible,.reveal-right.visible{opacity:1;transform:none}
-/* ANIMATIONS */
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
 @keyframes pulseGlow{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.6}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}}
-/* MOBILE */
 @media(max-width:767px){
 .section-wrap{padding:50px 16px!important;overflow-x:hidden}
 .section-title{overflow-wrap:break-word}
@@ -278,7 +230,6 @@ nav{padding:14px 16px!important}
 .about-stat-badge{left:0}
 footer{padding:50px 16px 28px!important}
 }
-/* SCROLLBAR */
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--black)}
 ::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px}
@@ -286,7 +237,6 @@ footer{padding:50px 16px 28px!important}
 </style>
 </head>
 <body>
-<div id="page1">
 <div id="loader">
 <div class="loader-name">Alla Chornomorets</div>
 <div class="loader-bar"><div class="loader-progress"></div></div>
@@ -295,22 +245,27 @@ footer{padding:50px 16px 28px!important}
 <nav id="navbar">
 <div class="nav-logo">Alla Chornomorets</div>
 <ul class="nav-links">
-<li><a href="#about">Про мене</a></li>
-<li><a href="#brand">Бренд</a></li>
-<li><a href="#formats">Формати</a></li>
-<li><a href="#who">Для кого</a></li>
+<li><a href="#about" data-i18n="nav_about">Про мене</a></li>
+<li><a href="#brand" data-i18n="nav_brand">Бренд</a></li>
+<li><a href="#formats" data-i18n="nav_formats">Формати</a></li>
+<li><a href="#who" data-i18n="nav_who">Для кого</a></li>
 </ul>
-<button class="nav-cta" onclick="goToAnketa()">Хочу в команду</button>
+<div class="lang-switcher">
+<button class="lang-btn active" data-lang="ua">UA</button>
+<button class="lang-btn" data-lang="ru">RU</button>
+<button class="lang-btn" data-lang="en">EN</button>
+<button class="lang-btn" data-lang="pl">PL</button>
+</div>
+<a class="nav-cta" href="https://t.me/alla_aloe_lr" target="_blank" data-i18n="nav_cta">Хочу в команду</a>
 </nav>
-<!-- HERO -->
 <section id="hero">
 <div class="hero-content">
-<div class="hero-eyebrow">LR Health &amp; Beauty · 30+ країн</div>
-<h1 class="hero-title">Міжнародний<br>бізнес у сфері<br>краси та<br>догляду</h1>
-<p class="hero-sub">Приєднуйся до моєї команди та розвивайся разом із німецьким брендом у 30+ країнах світу</p>
+<div class="hero-eyebrow">LR Health &amp; Beauty · 30+ <span data-i18n="hero_countries">країн</span></div>
+<h1 class="hero-title" data-i18n="hero_title">Міжнародний<br>бізнес у сфері<br>краси та<br>догляду</h1>
+<p class="hero-sub" data-i18n="hero_sub">Приєднуйся до моєї команди та розвивайся разом із німецьким брендом у 30+ країнах світу</p>
 <div class="hero-btns">
-<button class="btn-primary" onclick="goToAnketa()">Приєднатися ✦</button>
-<button class="btn-ghost" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Дізнатись більше</button>
+<a class="btn-primary" href="https://t.me/alla_aloe_lr" target="_blank" data-i18n="hero_btn1">Приєднатися ✦</a>
+<a class="btn-ghost" href="#about" data-i18n="hero_btn2">Дізнатись більше</a>
 </div>
 </div>
 <div class="hero-img-wrap">
@@ -319,25 +274,24 @@ footer{padding:50px 16px 28px!important}
 </section>
 <div class="marquee-strip">
 <div class="marquee-track">
-<span class="marquee-item">Краса та догляд</span>
-<span class="marquee-item">30+ країн світу</span>
-<span class="marquee-item">Незалежний бізнес</span>
+<span class="marquee-item" data-i18n="m1">Краса та догляд</span>
+<span class="marquee-item" data-i18n="m2">30+ країн світу</span>
+<span class="marquee-item" data-i18n="m3">Незалежний бізнес</span>
 <span class="marquee-item">LR Health &amp; Beauty</span>
-<span class="marquee-item">Знижки до 50%</span>
-<span class="marquee-item">Фінансова свобода</span>
-<span class="marquee-item">Особистий ріст</span>
-<span class="marquee-item">Гнучкий графік</span>
-<span class="marquee-item">Краса та догляд</span>
-<span class="marquee-item">30+ країн світу</span>
-<span class="marquee-item">Незалежний бізнес</span>
+<span class="marquee-item" data-i18n="m5">Знижки до 50%</span>
+<span class="marquee-item" data-i18n="m6">Фінансова свобода</span>
+<span class="marquee-item" data-i18n="m7">Особистий ріст</span>
+<span class="marquee-item" data-i18n="m8">Гнучкий графік</span>
+<span class="marquee-item" data-i18n="m1">Краса та догляд</span>
+<span class="marquee-item" data-i18n="m2">30+ країн світу</span>
+<span class="marquee-item" data-i18n="m3">Незалежний бізнес</span>
 <span class="marquee-item">LR Health &amp; Beauty</span>
-<span class="marquee-item">Знижки до 50%</span>
-<span class="marquee-item">Фінансова свобода</span>
-<span class="marquee-item">Особистий ріст</span>
-<span class="marquee-item">Гнучкий графік</span>
+<span class="marquee-item" data-i18n="m5">Знижки до 50%</span>
+<span class="marquee-item" data-i18n="m6">Фінансова свобода</span>
+<span class="marquee-item" data-i18n="m7">Особистий ріст</span>
+<span class="marquee-item" data-i18n="m8">Гнучкий графік</span>
 </div>
 </div>
-<!-- ABOUT -->
 <section id="about">
 <div class="section-wrap">
 <div class="about-grid">
@@ -347,249 +301,182 @@ footer{padding:50px 16px 28px!important}
 </div>
 <div class="about-stat-badge">
 <strong>30+</strong>
-<span>країн</span>
+<span data-i18n="about_badge">країн</span>
 </div>
 </div>
 <div class="about-text reveal-right">
-<h2>Про <em>мене</em></h2>
-<p>Я — підприємець у сфері рекомендаційного маркетингу, розвиваюся у напрямку краси та догляду разом із німецьким брендом LR Health &amp; Beauty.</p>
-<p>Моя діяльність — це не просто рекомендації продукції. Це розвиток власної справи, побудова команди, спілкування з людьми та створення нових можливостей.</p>
-<p>Для мене важливо, щоб кожен, хто приходить у команду, не залишався сам. Я створюю простір, де можна починати з нуля, розвиватися у власному темпі, здобувати нові навички та підтримувати одне одного.</p>
-<p>Моя мета — допомагати людям відкривати нові можливості для себе, свого розвитку, якості життя та додаткового доходу. Я вірю в силу людей, команду та спільний рух до мрій.</p>
+<h2 data-i18n="about_title">Про <em>мене</em></h2>
+<p data-i18n="about_p1">Я — підприємець у сфері рекомендаційного маркетингу, розвиваюся у напрямку краси та догляду разом із німецьким брендом LR Health &amp; Beauty.</p>
+<p data-i18n="about_p2">Моя діяльність — це не просто рекомендації продукції. Це розвиток власної справи, побудова команди, спілкування з людьми та створення нових можливостей.</p>
+<p data-i18n="about_p3">Для мене важливо, щоб кожен, хто приходить у команду, не залишався сам. Я створюю простір, де можна починати з нуля, розвиватися у власному темпі, здобувати нові навички та підтримувати одне одного.</p>
+<p data-i18n="about_p4">Моя мета — допомагати людям відкривати нові можливості для себе, свого розвитку, якості життя та додаткового доходу. Я вірю в силу людей, команду та спільний рух до мрій.</p>
 <div style="margin-top:28px">
-<button class="btn-primary" onclick="goToAnketa()">Хочу в команду ✦</button>
+<a class="btn-primary" href="https://t.me/alla_aloe_lr" target="_blank" data-i18n="about_btn">Хочу в команду ✦</a>
 </div>
 </div>
 </div>
 </div>
 </section>
 <div class="ornament"><span>✦</span></div>
-<!-- WHO NOT / WHO LOOKING -->
 <section id="team">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Відбір у команду</div>
-<h2 class="section-title">Кого я <span>шукаю</span></h2>
+<div class="section-eyebrow">✦ <span data-i18n="team_eyebrow">Відбір у команду</span></div>
+<h2 class="section-title" data-i18n="team_title">Кого я <span>шукаю</span></h2>
 </div>
 <div class="two-col">
 <div class="neg-card reveal-left">
-<div class="two-col-title"><span class="icon">✕</span> Кого я <em style="font-style:normal;color:#e06060">не беру</em></div>
+<div class="two-col-title"><span class="icon">✕</span> <span data-i18n="team_not_title">Кого я <em style="font-style:normal;color:#e06060">не беру</em></span></div>
 <ul class="check-list neg">
-<li>Людей, які постійно скаржаться, але нічого не роблять</li>
-<li>Тих, хто боїться брати відповідальність</li>
-<li>Людей, які не поважають інших і підривають командний дух</li>
-<li>Тих, хто не готовий вчитися і розвиватися</li>
-<li>Людей, які обіцяють, але не виконують</li>
+<li data-i18n="team_not_1">Людей, які постійно скаржаться, але нічого не роблять</li>
+<li data-i18n="team_not_2">Тих, хто боїться брати відповідальність</li>
+<li data-i18n="team_not_3">Людей, які не поважають інших і підривають командний дух</li>
+<li data-i18n="team_not_4">Тих, хто не готовий вчитися і розвиватися</li>
+<li data-i18n="team_not_5">Людей, які обіцяють, але не виконують</li>
 </ul>
 </div>
 <div class="pos-card reveal-right">
-<div class="two-col-title"><span class="icon">✦</span> Кого я <span style="color:var(--gold-light)">шукаю</span></div>
+<div class="two-col-title"><span class="icon">✦</span> <span data-i18n="team_yes_title">Кого я <span style="color:var(--gold-light)">шукаю</span></span></div>
 <ul class="check-list pos">
-<li>Людей, які люблять брати ініціативу і діяти самостійно</li>
-<li>Тих, хто готовий вчитися і розвиватися разом із командою</li>
-<li>Людей, які підтримують інших і працюють на результат</li>
-<li>Тих, хто відповідальний і доводить справи до кінця</li>
-<li>Людей із креативними ідеями та відкритим мисленням</li>
+<li data-i18n="team_yes_1">Людей, які люблять брати ініціативу і діяти самостійно</li>
+<li data-i18n="team_yes_2">Тих, хто готовий вчитися і розвиватися разом із командою</li>
+<li data-i18n="team_yes_3">Людей, які підтримують інших і працюють на результат</li>
+<li data-i18n="team_yes_4">Тих, хто відповідальний і доводить справи до кінця</li>
+<li data-i18n="team_yes_5">Людей із креативними ідеями та відкритим мисленням</li>
 </ul>
 </div>
 </div>
 </div>
 </section>
 <div class="divider"></div>
-<!-- BRAND -->
 <section id="brand" style="background:var(--black2)">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Про компанію</div>
+<div class="section-eyebrow">✦ <span data-i18n="brand_eyebrow">Про компанію</span></div>
 <h2 class="section-title">LR Health <span>&amp; Beauty</span></h2>
 </div>
 <div class="brand-box reveal">
 <div class="brand-logo-text">LR Health &amp; Beauty</div>
-<div class="brand-tagline">Лідер прямих продажів у Європі з 1985 року</div>
-<p class="brand-desc">Німецька компанія, заснована у 1985 році. Понад 40 років є лідером прямих продажів у Європі. Сьогодні компанія представлена у 30 країнах світу. LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід.</p>
+<div class="brand-tagline" data-i18n="brand_tagline">Лідер прямих продажів у Європі з 1985 року</div>
+<p class="brand-desc" data-i18n="brand_desc">Німецька компанія, заснована у 1985 році. Понад 40 років є лідером прямих продажів у Європі. Сьогодні компанія представлена у 30 країнах світу. LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід.</p>
 <div class="brand-stats">
-<div class="brand-stat"><strong>1985</strong><span>рік заснування</span></div>
-<div class="brand-stat"><strong>40+</strong><span>років досвіду</span></div>
-<div class="brand-stat"><strong>30+</strong><span>країн присутності</span></div>
-<div class="brand-stat"><strong>№1</strong><span>у прямих продажах</span></div>
+<div class="brand-stat"><strong>1985</strong><span data-i18n="brand_s1">рік заснування</span></div>
+<div class="brand-stat"><strong>40+</strong><span data-i18n="brand_s2">років досвіду</span></div>
+<div class="brand-stat"><strong>30+</strong><span data-i18n="brand_s3">країн присутності</span></div>
+<div class="brand-stat"><strong>№1</strong><span data-i18n="brand_s4">у прямих продажах</span></div>
 </div>
 </div>
 </div>
 </section>
 <div class="ornament"><span>✦</span></div>
-<!-- PRODUCTS -->
 <section id="products">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Асортимент</div>
-<h2 class="section-title">Продукція <span>Бренду</span></h2>
-<p class="section-desc">LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід</p>
+<div class="section-eyebrow">✦ <span data-i18n="prod_eyebrow">Асортимент</span></div>
+<h2 class="section-title" data-i18n="prod_title">Продукція <span>Бренду</span></h2>
+<p class="section-desc" data-i18n="prod_desc">LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід</p>
 </div>
-<div class="products-grid reveal">
-<div class="prod-item"><span class="prod-num">01</span><span class="prod-name">Питні гелі Aloe Vera для підтримки організму</span></div>
-<div class="prod-item"><span class="prod-num">02</span><span class="prod-name">Вітаміни та харчові добавки</span></div>
-<div class="prod-item"><span class="prod-num">03</span><span class="prod-name">Протеїнові коктейлі FiguActive</span></div>
-<div class="prod-item"><span class="prod-num">04</span><span class="prod-name">Доглядова та декоративна косметика</span></div>
-<div class="prod-item"><span class="prod-num">05</span><span class="prod-name">Засоби для тіла та волосся</span></div>
-<div class="prod-item"><span class="prod-num">06</span><span class="prod-name">Парфумерія</span></div>
-<div class="prod-item"><span class="prod-num">07</span><span class="prod-name">Програми контролю ваги</span></div>
-<div class="prod-item"><span class="prod-num">08</span><span class="prod-name">Чоловіча лінійка</span></div>
-<div class="prod-item"><span class="prod-num">09</span><span class="prod-name">Дитяча лінійка</span></div>
-<div class="prod-item"><span class="prod-num">10</span><span class="prod-name">Подарункові набори та мініформати</span></div>
-</div>
+<div class="products-grid reveal" id="products-grid"></div>
 </div>
 </section>
 <div class="divider"></div>
-<!-- COUNTRIES -->
 <section id="countries" style="background:var(--black2)">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Географія</div>
-<h2 class="section-title">30+ <span>країн світу</span></h2>
+<div class="section-eyebrow">✦ <span data-i18n="countries_eyebrow">Географія</span></div>
+<h2 class="section-title" data-i18n="countries_title">30+ <span>країн світу</span></h2>
 </div>
 <div class="countries-layout">
 <div class="countries-img reveal-left">
 <img src="chornomorets2.jpg" alt="LR — країни присутності" loading="lazy">
 </div>
 <div class="countries-box reveal-right">
-<p class="countries-intro">Якщо ти знаходишся в одній із цих країн — ти можеш приєднатися до моєї команди та розвивати міжнародний бізнес LR:</p>
-<div class="countries-grid">
-<div class="country-item">Албанія</div>
-<div class="country-item">Австрія</div>
-<div class="country-item">Бельгія</div>
-<div class="country-item">Болгарія</div>
-<div class="country-item">Кіпр</div>
-<div class="country-item">Чеська Республіка</div>
-<div class="country-item">Данія</div>
-<div class="country-item">Фінляндія</div>
-<div class="country-item">Франція</div>
-<div class="country-item">Німеччина</div>
-<div class="country-item">Греція</div>
-<div class="country-item">Угорщина</div>
-<div class="country-item">Італія</div>
-<div class="country-item">Казахстан</div>
-<div class="country-item">Ліхтенштейн</div>
-<div class="country-item">Люксембург</div>
-<div class="country-item">Нідерланди</div>
-<div class="country-item">Норвегія</div>
-<div class="country-item">Польща</div>
-<div class="country-item">Португалія</div>
-<div class="country-item">Румунія</div>
-<div class="country-item">Словаччина</div>
-<div class="country-item">Україна</div>
-<div class="country-item">Іспанія</div>
-<div class="country-item">Швеція</div>
-<div class="country-item">Швейцарія</div>
-<div class="country-item">Туреччина</div>
-<div class="country-item">Південна Корея</div>
-<div class="country-item">Велика Британія</div>
-</div>
+<p class="countries-intro" data-i18n="countries_intro">Якщо ти знаходишся в одній із цих країн — ти можеш приєднатися до моєї команди та розвивати міжнародний бізнес LR:</p>
+<div class="countries-grid" id="countries-grid"></div>
 </div>
 </div>
 </div>
 </section>
 <div class="ornament"><span>✦</span></div>
-<!-- FINANCIAL -->
 <section id="income">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Заробіток</div>
-<h2 class="section-title">Фінансові <span>можливості</span></h2>
-<p class="section-desc">Дохід формується від товарообігу — особистого та вашої команди</p>
+<div class="section-eyebrow">✦ <span data-i18n="income_eyebrow">Заробіток</span></div>
+<h2 class="section-title" data-i18n="income_title">Фінансові <span>можливості</span></h2>
+<p class="section-desc" data-i18n="income_desc">Дохід формується від товарообігу — особистого та вашої команди</p>
 </div>
 <div class="finance-grid">
 <div class="finance-card reveal">
 <div class="finance-icon">💰</div>
-<h3>Особистий дохід</h3>
-<p>Виплати за особисту роботу та особистий товарообіг. Починаєте з перших кроків.</p>
+<h3 data-i18n="income_h1">Особистий дохід</h3>
+<p data-i18n="income_p1">Виплати за особисту роботу та особистий товарообіг. Починаєте з перших кроків.</p>
 </div>
 <div class="finance-card reveal">
 <div class="finance-icon">👥</div>
-<h3>Командний дохід</h3>
-<p>Відсоток за товарообіг команди. Чим активніша ваша структура — тим вищий пасивний дохід.</p>
+<h3 data-i18n="income_h2">Командний дохід</h3>
+<p data-i18n="income_p2">Відсоток за товарообіг команди. Чим активніша ваша структура — тим вищий пасивний дохід.</p>
 </div>
 <div class="finance-card reveal">
 <div class="finance-icon">🎁</div>
-<h3>Бонуси та премії</h3>
-<p>Бонуси, премії та подарунки за досягнення. Автопрограма та подорожі в екзотичні країни.</p>
+<h3 data-i18n="income_h3">Бонуси та премії</h3>
+<p data-i18n="income_p3">Бонуси, премії та подарунки за досягнення. Автопрограма та подорожі в екзотичні країни.</p>
 </div>
 </div>
 </div>
 </section>
 <div class="divider"></div>
-<!-- FORMATS -->
 <section id="formats" style="background:var(--black2)">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Як приєднатись</div>
-<h2 class="section-title">Формати <span>Співпраці</span></h2>
+<div class="section-eyebrow">✦ <span data-i18n="formats_eyebrow">Як приєднатись</span></div>
+<h2 class="section-title" data-i18n="formats_title">Формати <span>Співпраці</span></h2>
 </div>
 <div class="formats-wrap">
 <div class="format-block vip reveal-left">
-<div class="format-badge-top gold">VIP-клієнт</div>
-<h3>VIP-Клієнт</h3>
-<p>Покупки зі знижкою від 28% до 50% для особистого використання. Доступ до всіх преміальних продуктів бренду за спеціальною ціною.</p>
-<a class="format-btn gold-btn" href="https://shop.lrworld.com/home?PHP=%2BKPUsbPjCfdcvAGd8N6KAg%3D%3D" target="_blank">Стати клієнтом ✦</a>
+<div class="format-badge-top gold" data-i18n="formats_vip_badge">VIP-клієнт</div>
+<h3 data-i18n="formats_vip_title">VIP-Клієнт</h3>
+<p data-i18n="formats_vip_desc">Покупки зі знижкою від 28% до 50% для особистого використання. Доступ до всіх преміальних продуктів бренду за спеціальною ціною.</p>
+<a class="format-btn gold-btn" href="https://shop.lrworld.com/home?PHP=%2BKPUsbPjCfdcvAGd8N6KAg%3D%3D" target="_blank" data-i18n="formats_vip_btn">Стати клієнтом ✦</a>
 </div>
 <div class="format-block partner reveal-right">
-<div class="format-badge-top emerald">Партнер</div>
-<h3>Партнер</h3>
-<p>Побудова доходу через залучення клієнтів і розвиток власної структури. Усі переваги VIP-клієнта + необмежений заробіток.</p>
-<button class="format-btn ghost-btn" onclick="goToAnketa()">Приєднатися ✦</button>
+<div class="format-badge-top emerald" data-i18n="formats_partner_badge">Партнер</div>
+<h3 data-i18n="formats_partner_title">Партнер</h3>
+<p data-i18n="formats_partner_desc">Побудова доходу через залучення клієнтів і розвиток власної структури. Усі переваги VIP-клієнта + необмежений заробіток.</p>
+<a class="format-btn ghost-btn" href="https://t.me/alla_aloe_lr" target="_blank" data-i18n="formats_partner_btn">Приєднатися ✦</a>
 </div>
 </div>
 </div>
 </section>
 <div class="ornament"><span>✦</span></div>
-<!-- WHO INTERESTED -->
 <section id="who">
 <div class="section-wrap">
 <div class="section-header reveal">
-<div class="section-eyebrow">✦ Аудиторія</div>
-<h2 class="section-title">Кому буде <span>цікава співпраця</span></h2>
+<div class="section-eyebrow">✦ <span data-i18n="who_eyebrow">Аудиторія</span></div>
+<h2 class="section-title" data-i18n="who_title">Кому буде <span>цікава співпраця</span></h2>
 </div>
-<div class="who-grid">
-<div class="who-item reveal"><div class="who-emoji">💼</div><h4>Підприємцям</h4><span>Масштабування</span></div>
-<div class="who-item reveal"><div class="who-emoji">👶</div><h4>Мамам в декреті</h4><span>Гнучкий графік</span></div>
-<div class="who-item reveal"><div class="who-emoji">💄</div><h4>Б'юті-спеціалістам</h4><span>Доп. дохід</span></div>
-<div class="who-item reveal"><div class="who-emoji">🌿</div><h4>Пенсіонерам</h4><span>Активність</span></div>
-<div class="who-item reveal"><div class="who-emoji">🥗</div><h4>Нутриціологам</h4><span>Якість</span></div>
-<div class="who-item reveal"><div class="who-emoji">💪</div><h4>Фітнес-тренерам</h4><span>Здоров'я</span></div>
-<div class="who-item reveal"><div class="who-emoji">🏠</div><h4>Домогосподаркам</h4><span>Власний заробіток</span></div>
-<div class="who-item reveal"><div class="who-emoji">📈</div><h4>Хто хоче більше</h4><span>Необмежений дохід</span></div>
-<div class="who-item reveal"><div class="who-emoji">📲</div><h4>Блогерам та SMM</h4><span>Монетизація</span></div>
-<div class="who-item reveal"><div class="who-emoji">🎓</div><h4>Студентам</h4><span>Без досвіду</span></div>
-</div>
+<div class="who-grid" id="who-grid"></div>
 </div>
 </section>
-<!-- CTA BANNER -->
 <section id="cta-banner">
 <div class="cta-grid">
 <div class="cta-img reveal-left">
-<img src="chornomorets3.jpg" alt="LR — More Quality for your life. Запрошую у команду" loading="lazy">
+<img src="chornomorets3.jpg" alt="LR — More Quality for your life" loading="lazy">
 </div>
 <div class="cta-text reveal-right">
 <p class="cta-title">LR — More Quality<br>for <em>your life</em></p>
-<p class="cta-sub">Запрошую у свою команду для створення власного бізнесу в компанії LR. Пиши — розповім як!</p>
-<ul class="cta-bullets">
-<li>Гнучкий графік</li>
-<li>Можливість реалізувати себе та заробляти</li>
-<li>Підтримка та навчання</li>
-<li>Безмежні можливості для розвитку</li>
-</ul>
+<p class="cta-sub" data-i18n="cta_sub">Запрошую у свою команду для створення власного бізнесу в компанії LR. Пиши — розповім як!</p>
+<ul class="cta-bullets" id="cta-bullets"></ul>
 <div class="cta-btns">
-<button class="btn-primary" onclick="goToAnketa()">Заповнити анкету ✦</button>
-<a class="btn-ghost" href="https://t.me/alla_aloe_lr" target="_blank">Написати в Telegram</a>
+<a class="btn-primary" href="https://t.me/alla_aloe_lr" target="_blank" data-i18n="cta_btn">Написати в Telegram</a>
 </div>
 </div>
 </div>
 </section>
-<!-- FOOTER -->
 <footer>
 <div class="footer-grid">
 <div class="footer-brand">
 <div class="footer-logo">Alla Chornomorets</div>
-<p>Підприємець у сфері краси та догляду. Офіційний партнер LR Health &amp; Beauty.</p>
+<p data-i18n="footer_about">Підприємець у сфері краси та догляду. Офіційний партнер LR Health &amp; Beauty.</p>
 <div class="footer-socials">
 <a class="social-btn" href="https://www.instagram.com/alla_wave_/" target="_blank" aria-label="Instagram">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -600,140 +487,296 @@ footer{padding:50px 16px 28px!important}
 </div>
 </div>
 <div class="footer-col">
-<h4>Навігація</h4>
+<h4 data-i18n="footer_nav">Навігація</h4>
 <ul class="footer-links">
-<li><a href="#about">Про мене</a></li>
-<li><a href="#brand">Бренд</a></li>
-<li><a href="#products">Продукти</a></li>
-<li><a href="#formats">Формати</a></li>
-<li><a href="#who">Для кого</a></li>
+<li><a href="#about" data-i18n="nav_about">Про мене</a></li>
+<li><a href="#brand" data-i18n="nav_brand">Бренд</a></li>
+<li><a href="#products" data-i18n="nav_products">Продукти</a></li>
+<li><a href="#formats" data-i18n="nav_formats">Формати</a></li>
+<li><a href="#who" data-i18n="nav_who">Для кого</a></li>
 </ul>
 </div>
 <div class="footer-col">
-<h4>Контакти</h4>
+<h4 data-i18n="footer_contacts">Контакти</h4>
 <ul class="footer-links">
 <li><a href="https://www.instagram.com/alla_wave_/" target="_blank">Instagram: @alla_wave_</a></li>
 <li><a href="https://t.me/alla_aloe_lr" target="_blank">Telegram: @alla_aloe_lr</a></li>
-<li><a href="https://shop.lrworld.com/home?PHP=%2BKPUsbPjCfdcvAGd8N6KAg%3D%3D" target="_blank">Магазин LR (каталог)</a></li>
-<li><a href="https://media.lrworld.com/LRWorld/UA_uk/index.html" target="_blank">Медіа-платформа LR</a></li>
+<li><a href="https://shop.lrworld.com/home?PHP=%2BKPUsbPjCfdcvAGd8N6KAg%3D%3D" target="_blank" data-i18n="footer_shop">Магазин LR (каталог)</a></li>
+<li><a href="https://media.lrworld.com/LRWorld/UA_uk/index.html" target="_blank" data-i18n="footer_media">Медіа-платформа LR</a></li>
 </ul>
 </div>
 </div>
 <div class="footer-bottom">
 <span>© 2026 <span class="gold">Alla Chornomorets</span> · LR Health &amp; Beauty</span>
-<span>Зроблено для вас 💛</span>
+<span data-i18n="footer_made">Зроблено для вас 💛</span>
 </div>
 </footer>
-</div><!-- end page1 -->
-<!-- PAGE 2: FORM -->
-<div id="page2">
-<nav class="form-nav">
-<div class="form-nav-logo">Alla Chornomorets</div>
-<button class="form-back-btn" onclick="goBack()">← Назад</button>
-</nav>
-<div class="form-page-wrap">
-<div id="form-content">
-<img class="form-hero-img" src="chornomorets.jpg" alt="Алла Чорноморець">
-<h1 class="form-page-title">СТАНЬ ЧАСТИНОЮ<br><span>МОЄЇ КОМАНДИ</span></h1>
-<p class="form-page-sub">Заповніть анкету — і я з вами зв'яжусь найближчим часом 💛</p>
-<form class="anketa-form" id="anketa" onsubmit="submitForm(event)">
-<div class="form-field">
-<label for="q0">Прізвище та ім'я <span class="req">*</span></label>
-<input type="text" id="q0" name="name" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-field">
-<label for="q1">Ваш контакт для зв'язку: телефон / Instagram / Telegram <span class="req">*</span></label>
-<input type="text" id="q1" name="contact" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-field">
-<label for="q2">Місто проживання <span class="req">*</span></label>
-<input type="text" id="q2" name="city" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-field">
-<label for="q3">Місце роботи / посада <span class="req">*</span></label>
-<input type="text" id="q3" name="job" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-field">
-<label for="q4">Поточний дохід на місяць <span class="req">*</span></label>
-<input type="text" id="q4" name="current_income" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-divider"></div>
-<div class="form-field">
-<label for="q5">В якій точці власного життя за вашими відчуттями ви знаходитесь? Що викликає розчарування та що вас тішить? <span class="req">*</span></label>
-<textarea id="q5" name="life_point" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q6">Як би ви описали свою роботу, її роль у вашому житті? Що вас у поточній діяльності не влаштовує? <span class="req">*</span></label>
-<textarea id="q6" name="work_description" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q7">Що хотілось би змінити в житті? <span class="req">*</span></label>
-<textarea id="q7" name="want_to_change" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q8">Яка ваша реальна мрія? <span class="req">*</span></label>
-<textarea id="q8" name="dream" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-divider"></div>
-<div class="form-field">
-<label for="q9">Як ви ставитесь до мережевого маркетингу? <span class="req">*</span></label>
-<textarea id="q9" name="mlm_attitude" placeholder="Вірите у перспективу, не довіряєте, зі скепсисом чи захопленням?" required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q10">Які є причини недовіри та упередження до мережевого? <span class="req">*</span></label>
-<textarea id="q10" name="mlm_doubts" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q11">Чи є досвід роботи з іншими компаніями? Негативний чи позитивний і чому? <span class="req">*</span></label>
-<textarea id="q11" name="previous_experience" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-divider"></div>
-<div class="form-field">
-<label for="q12">Що хотіли б отримати в роботі зі мною? <span class="req">*</span></label>
-<textarea id="q12" name="expectations" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q13">Який формат співпраці був би для вас найбільш комфортний? <span class="req">*</span></label>
-<input type="text" id="q13" name="cooperation_format" placeholder="VIP-клієнт / Партнер / Інше..." required>
-</div>
-<div class="form-field">
-<label for="q14">Скільки хотілось би заробляти на місяць для комфортного життя? <span class="req">*</span></label>
-<input type="text" id="q14" name="desired_income" placeholder="Ваша відповідь..." required>
-</div>
-<div class="form-field">
-<label for="q15">Скільки годин готові приділяти роботі? <span class="req">*</span></label>
-<input type="text" id="q15" name="hours_per_day" placeholder="Наприклад: 2-3 години на день..." required>
-</div>
-<div class="form-field">
-<label for="q16">Як швидко хотіли б вийти на бажаний дохід? <span class="req">*</span></label>
-<textarea id="q16" name="income_timeline" placeholder="Ваша відповідь..." required rows="2"></textarea>
-</div>
-<div class="form-field">
-<label for="q17">Чи є сумніви, що у вас може не вийти побудувати цей бізнес? Якщо є — які? <span class="req">*</span></label>
-<textarea id="q17" name="doubts" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<div class="form-field">
-<label for="q18">Що для вас важливо в роботі зі мною? <span class="req">*</span></label>
-<textarea id="q18" name="important_in_work" placeholder="Ваша відповідь..." required rows="3"></textarea>
-</div>
-<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-<input type="hidden" name="subject" value="Нова анкета — Алла Чорноморець LR">
-<input type="hidden" name="from_name" value="Алла Чорноморець — Сайт">
-<input type="checkbox" name="botcheck" style="display:none">
-<button type="button" class="form-back-btn" style="align-self:center;margin-top:8px" onclick="goBack()">← Повернутись назад</button>
-<button type="submit" class="form-submit-btn" id="submit-btn">Надіслати анкету ✦</button>
-</form>
-</div>
-<div class="form-success" id="form-success">
-<div class="form-success-icon">💛</div>
-<h3>Дякую!</h3>
-<p>Анкету отримано.<br>Я зв'яжусь з тобою найближчим часом!</p>
-</div>
-</div>
-</div>
 <script>
+const translations = {
+ua: {
+nav_about:"Про мене", nav_brand:"Бренд", nav_products:"Продукти", nav_formats:"Формати", nav_who:"Для кого", nav_cta:"Хочу в команду",
+hero_countries:"країн", hero_title:"Міжнародний<br>бізнес у сфері<br>краси та<br>догляду", hero_sub:"Приєднуйся до моєї команди та розвивайся разом із німецьким брендом у 30+ країнах світу",
+hero_btn1:"Приєднатися ✦", hero_btn2:"Дізнатись більше",
+m1:"Краса та догляд", m2:"30+ країн світу", m3:"Незалежний бізнес", m5:"Знижки до 50%", m6:"Фінансова свобода", m7:"Особистий ріст", m8:"Гнучкий графік",
+about_badge:"країн", about_title:"Про <em>мене</em>",
+about_p1:"Я — підприємець у сфері рекомендаційного маркетингу, розвиваюся у напрямку краси та догляду разом із німецьким брендом LR Health &amp; Beauty.",
+about_p2:"Моя діяльність — це не просто рекомендації продукції. Це розвиток власної справи, побудова команди, спілкування з людьми та створення нових можливостей.",
+about_p3:"Для мене важливо, щоб кожен, хто приходить у команду, не залишався сам. Я створюю простір, де можна починати з нуля, розвиватися у власному темпі, здобувати нові навички та підтримувати одне одного.",
+about_p4:"Моя мета — допомагати людям відкривати нові можливості для себе, свого розвитку, якості життя та додаткового доходу. Я вірю в силу людей, команду та спільний рух до мрій.",
+about_btn:"Хочу в команду ✦",
+team_eyebrow:"Відбір у команду", team_title:"Кого я <span>шукаю</span>",
+team_not_title:"Кого я <em style='font-style:normal;color:#e06060'>не беру</em>",
+team_not_1:"Людей, які постійно скаржаться, але нічого не роблять",
+team_not_2:"Тих, хто боїться брати відповідальність",
+team_not_3:"Людей, які не поважають інших і підривають командний дух",
+team_not_4:"Тих, хто не готовий вчитися і розвиватися",
+team_not_5:"Людей, які обіцяють, але не виконують",
+team_yes_title:"Кого я <span style='color:var(--gold-light)'>шукаю</span>",
+team_yes_1:"Людей, які люблять брати ініціативу і діяти самостійно",
+team_yes_2:"Тих, хто готовий вчитися і розвиватися разом із командою",
+team_yes_3:"Людей, які підтримують інших і працюють на результат",
+team_yes_4:"Тих, хто відповідальний і доводить справи до кінця",
+team_yes_5:"Людей із креативними ідеями та відкритим мисленням",
+brand_eyebrow:"Про компанію", brand_tagline:"Лідер прямих продажів у Європі з 1985 року",
+brand_desc:"Німецька компанія, заснована у 1985 році. Понад 40 років є лідером прямих продажів у Європі. Сьогодні компанія представлена у 30 країнах світу. LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід.",
+brand_s1:"рік заснування", brand_s2:"років досвіду", brand_s3:"країн присутності", brand_s4:"у прямих продажах",
+prod_eyebrow:"Асортимент", prod_title:"Продукція <span>Бренду</span>", prod_desc:"LR Health &amp; Beauty поєднує здоров'я, красу та lifestyle-підхід",
+countries_eyebrow:"Географія", countries_title:"30+ <span>країн світу</span>",
+countries_intro:"Якщо ти знаходишся в одній із цих країн — ти можеш приєднатися до моєї команди та розвивати міжнародний бізнес LR:",
+income_eyebrow:"Заробіток", income_title:"Фінансові <span>можливості</span>", income_desc:"Дохід формується від товарообігу — особистого та вашої команди",
+income_h1:"Особистий дохід", income_p1:"Виплати за особисту роботу та особистий товарообіг. Починаєте з перших кроків.",
+income_h2:"Командний дохід", income_p2:"Відсоток за товарообіг команди. Чим активніша ваша структура — тим вищий пасивний дохід.",
+income_h3:"Бонуси та премії", income_p3:"Бонуси, премії та подарунки за досягнення. Автопрограма та подорожі в екзотичні країни.",
+formats_eyebrow:"Як приєднатись", formats_title:"Формати <span>Співпраці</span>",
+formats_vip_badge:"VIP-клієнт", formats_vip_title:"VIP-Клієнт",
+formats_vip_desc:"Покупки зі знижкою від 28% до 50% для особистого використання. Доступ до всіх преміальних продуктів бренду за спеціальною ціною.",
+formats_vip_btn:"Стати клієнтом ✦",
+formats_partner_badge:"Партнер", formats_partner_title:"Партнер",
+formats_partner_desc:"Побудова доходу через залучення клієнтів і розвиток власної структури. Усі переваги VIP-клієнта + необмежений заробіток.",
+formats_partner_btn:"Приєднатися ✦",
+who_eyebrow:"Аудиторія", who_title:"Кому буде <span>цікава співпраця</span>",
+cta_sub:"Запрошую у свою команду для створення власного бізнесу в компанії LR. Пиши — розповім як!",
+cta_btn:"Написати в Telegram",
+footer_about:"Підприємець у сфері краси та догляду. Офіційний партнер LR Health &amp; Beauty.",
+footer_nav:"Навігація", footer_contacts:"Контакти",
+footer_shop:"Магазин LR (каталог)", footer_media:"Медіа-платформа LR", footer_made:"Зроблено для вас 💛"
+},
+ru: {
+nav_about:"Обо мне", nav_brand:"Бренд", nav_products:"Продукты", nav_formats:"Форматы", nav_who:"Для кого", nav_cta:"Хочу в команду",
+hero_countries:"стран", hero_title:"Международный<br>бизнес в сфере<br>красоты и<br>ухода", hero_sub:"Присоединяйся к моей команде и развивайся вместе с немецким брендом в 30+ странах мира",
+hero_btn1:"Присоединиться ✦", hero_btn2:"Узнать больше",
+m1:"Красота и уход", m2:"30+ стран мира", m3:"Независимый бизнес", m5:"Скидки до 50%", m6:"Финансовая свобода", m7:"Личностный рост", m8:"Гибкий график",
+about_badge:"стран", about_title:"Обо <em>мне</em>",
+about_p1:"Я — предприниматель в сфере рекомендательного маркетинга, развиваюсь в направлении красоты и ухода вместе с немецким брендом LR Health &amp; Beauty.",
+about_p2:"Моя деятельность — это не просто рекомендации продукции. Это развитие собственного дела, построение команды, общение с людьми и создание новых возможностей.",
+about_p3:"Для меня важно, чтобы каждый, кто приходит в команду, не оставался один. Я создаю пространство, где можно начинать с нуля, развиваться в своём темпе, получать новые навыки и поддерживать друг друга.",
+about_p4:"Моя цель — помогать людям открывать новые возможности для себя, своего развития, качества жизни и дополнительного дохода. Я верю в силу людей, команду и совместное движение к мечтам.",
+about_btn:"Хочу в команду ✦",
+team_eyebrow:"Отбор в команду", team_title:"Кого я <span>ищу</span>",
+team_not_title:"Кого я <em style='font-style:normal;color:#e06060'>не беру</em>",
+team_not_1:"Людей, которые постоянно жалуются, но ничего не делают",
+team_not_2:"Тех, кто боится брать ответственность",
+team_not_3:"Людей, которые не уважают других и подрывают командный дух",
+team_not_4:"Тех, кто не готов учиться и развиваться",
+team_not_5:"Людей, которые обещают, но не выполняют",
+team_yes_title:"Кого я <span style='color:var(--gold-light)'>ищу</span>",
+team_yes_1:"Людей, которые любят брать инициативу и действовать самостоятельно",
+team_yes_2:"Тех, кто готов учиться и развиваться вместе с командой",
+team_yes_3:"Людей, которые поддерживают других и работают на результат",
+team_yes_4:"Тех, кто ответственен и доводит дела до конца",
+team_yes_5:"Людей с креативными идеями и открытым мышлением",
+brand_eyebrow:"О компании", brand_tagline:"Лидер прямых продаж в Европе с 1985 года",
+brand_desc:"Немецкая компания, основанная в 1985 году. Более 40 лет является лидером прямых продаж в Европе. Сегодня компания представлена в 30 странах мира. LR Health &amp; Beauty сочетает здоровье, красоту и lifestyle-подход.",
+brand_s1:"год основания", brand_s2:"лет опыта", brand_s3:"стран присутствия", brand_s4:"в прямых продажах",
+prod_eyebrow:"Ассортимент", prod_title:"Продукция <span>Бренда</span>", prod_desc:"LR Health &amp; Beauty сочетает здоровье, красоту и lifestyle-подход",
+countries_eyebrow:"География", countries_title:"30+ <span>стран мира</span>",
+countries_intro:"Если ты находишься в одной из этих стран — ты можешь присоединиться к моей команде и развивать международный бизнес LR:",
+income_eyebrow:"Заработок", income_title:"Финансовые <span>возможности</span>", income_desc:"Доход формируется от товарооборота — личного и вашей команды",
+income_h1:"Личный доход", income_p1:"Выплаты за личную работу и личный товарооборот. Начинаете с первых шагов.",
+income_h2:"Командный доход", income_p2:"Процент за товарооборот команды. Чем активнее ваша структура — тем выше пассивный доход.",
+income_h3:"Бонусы и премии", income_p3:"Бонусы, премии и подарки за достижения. Автопрограмма и путешествия в экзотические страны.",
+formats_eyebrow:"Как присоединиться", formats_title:"Форматы <span>Сотрудничества</span>",
+formats_vip_badge:"VIP-клиент", formats_vip_title:"VIP-Клиент",
+formats_vip_desc:"Покупки со скидкой от 28% до 50% для личного использования. Доступ ко всем премиальным продуктам бренда по специальной цене.",
+formats_vip_btn:"Стать клиентом ✦",
+formats_partner_badge:"Партнёр", formats_partner_title:"Партнёр",
+formats_partner_desc:"Построение дохода через привлечение клиентов и развитие собственной структуры. Все преимущества VIP-клиента + неограниченный заработок.",
+formats_partner_btn:"Присоединиться ✦",
+who_eyebrow:"Аудитория", who_title:"Кому будет <span>интересно сотрудничество</span>",
+cta_sub:"Приглашаю в свою команду для создания собственного бизнеса в компании LR. Пиши — расскажу как!",
+cta_btn:"Написать в Telegram",
+footer_about:"Предприниматель в сфере красоты и ухода. Официальный партнёр LR Health &amp; Beauty.",
+footer_nav:"Навигация", footer_contacts:"Контакты",
+footer_shop:"Магазин LR (каталог)", footer_media:"Медиа-платформа LR", footer_made:"Сделано для вас 💛"
+},
+en: {
+nav_about:"About me", nav_brand:"Brand", nav_products:"Products", nav_formats:"Formats", nav_who:"For whom", nav_cta:"Join the team",
+hero_countries:"countries", hero_title:"International<br>business in<br>beauty &amp;<br>care", hero_sub:"Join my team and grow together with a German brand in 30+ countries worldwide",
+hero_btn1:"Join now ✦", hero_btn2:"Learn more",
+m1:"Beauty &amp; care", m2:"30+ countries", m3:"Independent business", m5:"Discounts up to 50%", m6:"Financial freedom", m7:"Personal growth", m8:"Flexible schedule",
+about_badge:"countries", about_title:"About <em>me</em>",
+about_p1:"I am an entrepreneur in referral marketing, growing in beauty and care together with the German brand LR Health &amp; Beauty.",
+about_p2:"My work is not just product recommendations. It is building my own business, creating a team, communicating with people and opening new opportunities.",
+about_p3:"It is important to me that everyone who joins the team is never alone. I create a space where you can start from scratch, grow at your own pace, learn new skills and support each other.",
+about_p4:"My goal is to help people discover new opportunities for themselves, their development, quality of life and additional income. I believe in the power of people, the team and moving together towards dreams.",
+about_btn:"Join the team ✦",
+team_eyebrow:"Team selection", team_title:"Who I am <span>looking for</span>",
+team_not_title:"Who I <em style='font-style:normal;color:#e06060'>do not take</em>",
+team_not_1:"People who constantly complain but do nothing",
+team_not_2:"Those who are afraid to take responsibility",
+team_not_3:"People who disrespect others and undermine team spirit",
+team_not_4:"Those who are not ready to learn and grow",
+team_not_5:"People who promise but do not deliver",
+team_yes_title:"Who I am <span style='color:var(--gold-light)'>looking for</span>",
+team_yes_1:"People who love to take initiative and act independently",
+team_yes_2:"Those ready to learn and grow together with the team",
+team_yes_3:"People who support others and work for results",
+team_yes_4:"Those who are responsible and finish what they start",
+team_yes_5:"People with creative ideas and open thinking",
+brand_eyebrow:"About the company", brand_tagline:"Leader of direct sales in Europe since 1985",
+brand_desc:"A German company founded in 1985. For over 40 years it has been the leader of direct sales in Europe. Today the company is present in 30 countries worldwide. LR Health &amp; Beauty combines health, beauty and a lifestyle approach.",
+brand_s1:"founded", brand_s2:"years of experience", brand_s3:"countries present", brand_s4:"in direct sales",
+prod_eyebrow:"Assortment", prod_title:"Brand <span>Products</span>", prod_desc:"LR Health &amp; Beauty combines health, beauty and a lifestyle approach",
+countries_eyebrow:"Geography", countries_title:"30+ <span>countries worldwide</span>",
+countries_intro:"If you are located in one of these countries — you can join my team and build an international LR business:",
+income_eyebrow:"Earnings", income_title:"Financial <span>opportunities</span>", income_desc:"Income is generated from turnover — personal and your team's",
+income_h1:"Personal income", income_p1:"Payments for personal work and personal turnover. You start from the very first steps.",
+income_h2:"Team income", income_p2:"Percentage of team turnover. The more active your structure — the higher the passive income.",
+income_h3:"Bonuses &amp; rewards", income_p3:"Bonuses, prizes and gifts for achievements. Car program and trips to exotic countries.",
+formats_eyebrow:"How to join", formats_title:"Cooperation <span>Formats</span>",
+formats_vip_badge:"VIP client", formats_vip_title:"VIP Client",
+formats_vip_desc:"Purchases with a discount from 28% to 50% for personal use. Access to all premium brand products at a special price.",
+formats_vip_btn:"Become a client ✦",
+formats_partner_badge:"Partner", formats_partner_title:"Partner",
+formats_partner_desc:"Building income through attracting clients and growing your own structure. All VIP benefits + unlimited earnings.",
+formats_partner_btn:"Join now ✦",
+who_eyebrow:"Audience", who_title:"Who will be <span>interested</span>",
+cta_sub:"I invite you to my team to build your own business with LR. Write to me — I'll tell you how!",
+cta_btn:"Write on Telegram",
+footer_about:"Entrepreneur in beauty and care. Official partner of LR Health &amp; Beauty.",
+footer_nav:"Navigation", footer_contacts:"Contacts",
+footer_shop:"LR Shop (catalog)", footer_media:"LR Media platform", footer_made:"Made for you 💛"
+},
+pl: {
+nav_about:"O mnie", nav_brand:"Marka", nav_products:"Produkty", nav_formats:"Formaty", nav_who:"Dla kogo", nav_cta:"Chcę do zespołu",
+hero_countries:"krajów", hero_title:"Międzynarodowy<br>biznes w branży<br>piękna i<br>pielęgnacji", hero_sub:"Dołącz do mojego zespołu i rozwijaj się razem z niemiecką marką w ponad 30 krajach świata",
+hero_btn1:"Dołącz ✦", hero_btn2:"Dowiedz się więcej",
+m1:"Piękno i pielęgnacja", m2:"30+ krajów świata", m3:"Niezależny biznes", m5:"Rabaty do 50%", m6:"Wolność finansowa", m7:"Rozwój osobisty", m8:"Elastyczny grafik",
+about_badge:"krajów", about_title:"O <em>mnie</em>",
+about_p1:"Jestem przedsiębiorcą w marketingu poleceń, rozwijam się w kierunku piękna i pielęgnacji razem z niemiecką marką LR Health &amp; Beauty.",
+about_p2:"Moja działalność to nie tylko rekomendacje produktów. To budowanie własnego biznesu, tworzenie zespołu, kontakt z ludźmi i otwieranie nowych możliwości.",
+about_p3:"Ważne jest dla mnie, aby każdy, kto dołącza do zespołu, nie był sam. Tworzę przestrzeń, w której można zaczynać od zera, rozwijać się we własnym tempie, zdobywać nowe umiejętności i wspierać się nawzajem.",
+about_p4:"Moim celem jest pomaganie ludziom w odkrywaniu nowych możliwości dla siebie, swojego rozwoju, jakości życia i dodatkowego dochodu. Wierzę w siłę ludzi, zespołu i wspólne dążenie do marzeń.",
+about_btn:"Chcę do zespołu ✦",
+team_eyebrow:"Rekrutacja do zespołu", team_title:"Kogo <span>szukam</span>",
+team_not_title:"Kogo <em style='font-style:normal;color:#e06060'>nie przyjmuję</em>",
+team_not_1:"Ludzi, którzy ciągle narzekają, ale nic nie robią",
+team_not_2:"Tych, którzy boją się brać odpowiedzialność",
+team_not_3:"Ludzi, którzy nie szanują innych i osłabiają ducha zespołu",
+team_not_4:"Tych, którzy nie są gotowi się uczyć i rozwijać",
+team_not_5:"Ludzi, którzy obiecują, ale nie dotrzymują słowa",
+team_yes_title:"Kogo <span style='color:var(--gold-light)'>szukam</span>",
+team_yes_1:"Ludzi, którzy lubią brać inicjatywę i działać samodzielnie",
+team_yes_2:"Tych, którzy są gotowi uczyć się i rozwijać razem z zespołem",
+team_yes_3:"Ludzi, którzy wspierają innych i pracują na rezultat",
+team_yes_4:"Tych, którzy są odpowiedzialni i doprowadzają sprawy do końca",
+team_yes_5:"Ludzi z kreatywnymi pomysłami i otwartym myśleniem",
+brand_eyebrow:"O firmie", brand_tagline:"Lider sprzedaży bezpośredniej w Europie od 1985 roku",
+brand_desc:"Niemiecka firma założona w 1985 roku. Od ponad 40 lat jest liderem sprzedaży bezpośredniej w Europie. Dziś firma działa w 30 krajach świata. LR Health &amp; Beauty łączy zdrowie, piękno i podejście lifestyle.",
+brand_s1:"rok założenia", brand_s2:"lat doświadczenia", brand_s3:"krajów obecności", brand_s4:"w sprzedaży bezpośredniej",
+prod_eyebrow:"Asortyment", prod_title:"Produkty <span>Marki</span>", prod_desc:"LR Health &amp; Beauty łączy zdrowie, piękno i podejście lifestyle",
+countries_eyebrow:"Geografia", countries_title:"30+ <span>krajów świata</span>",
+countries_intro:"Jeśli mieszkasz w jednym z tych krajów — możesz dołączyć do mojego zespołu i budować międzynarodowy biznes LR:",
+income_eyebrow:"Zarobki", income_title:"Możliwości <span>finansowe</span>", income_desc:"Dochód powstaje z obrotu — osobistego i Twojego zespołu",
+income_h1:"Dochód osobisty", income_p1:"Wypłaty za osobistą pracę i osobisty obrót. Zaczynasz od pierwszych kroków.",
+income_h2:"Dochód zespołowy", income_p2:"Procent od obrotu zespołu. Im aktywniejsza struktura — tym wyższy dochód pasywny.",
+income_h3:"Bonusy i nagrody", income_p3:"Bonusy, nagrody i prezenty za osiągnięcia. Program samochodowy i podróże do egzotycznych krajów.",
+formats_eyebrow:"Jak dołączyć", formats_title:"Formaty <span>Współpracy</span>",
+formats_vip_badge:"Klient VIP", formats_vip_title:"Klient VIP",
+formats_vip_desc:"Zakupy z rabatem od 28% do 50% do użytku osobistego. Dostęp do wszystkich produktów premium marki w specjalnej cenie.",
+formats_vip_btn:"Zostań klientem ✦",
+formats_partner_badge:"Partner", formats_partner_title:"Partner",
+formats_partner_desc:"Budowanie dochodu przez pozyskiwanie klientów i rozwój własnej struktury. Wszystkie korzyści VIP + nieograniczone zarobki.",
+formats_partner_btn:"Dołącz ✦",
+who_eyebrow:"Grupa docelowa", who_title:"Kogo <span>zainteresuje współpraca</span>",
+cta_sub:"Zapraszam do mojego zespołu, aby budować własny biznes z LR. Napisz — opowiem jak!",
+cta_btn:"Napisz na Telegram",
+footer_about:"Przedsiębiorca w branży piękna i pielęgnacji. Oficjalny partner LR Health &amp; Beauty.",
+footer_nav:"Nawigacja", footer_contacts:"Kontakty",
+footer_shop:"Sklep LR (katalog)", footer_media:"Platforma medialna LR", footer_made:"Stworzone dla Ciebie 💛"
+}
+};
+
+const products = {
+ua:["Питні гелі Aloe Vera","Вітаміни та харчові добавки","Протеїнові коктейлі FiguActive","Доглядова та декоративна косметика","Засоби для тіла та волосся","Парфумерія","Програми контролю ваги","Чоловіча лінійка","Дитяча лінійка","Подарункові набори та мініформати"],
+ru:["Питьевые гели Aloe Vera","Витамины и пищевые добавки","Протеиновые коктейли FiguActive","Уходовая и декоративная косметика","Средства для тела и волос","Парфюмерия","Программы контроля веса","Мужская линейка","Детская линейка","Подарочные наборы и миниформаты"],
+en:["Aloe Vera drinking gels","Vitamins &amp; supplements","FiguActive protein shakes","Care &amp; decorative cosmetics","Body &amp; hair care","Fragrances","Weight control programs","Men's line","Kids' line","Gift sets &amp; mini formats"],
+pl:["Pijawne żele Aloe Vera","Witaminy i suplementy diety","Koktajle proteinowe FiguActive","Kosmetyki pielęgnacyjne i kolorowe","Pielęgnacja ciała i włosów","Perfumy","Programy kontroli wagi","Linia męska","Linia dziecięca","Zestawy prezentowe i mini formaty"]
+};
+
+const countries = {
+ua:["Албанія","Австрія","Бельгія","Болгарія","Кіпр","Чеська Республіка","Данія","Фінляндія","Франція","Німеччина","Греція","Угорщина","Італія","Казахстан","Ліхтенштейн","Люксембург","Нідерланди","Норвегія","Польща","Португалія","Румунія","Словаччина","Україна","Іспанія","Швеція","Швейцарія","Туреччина","Південна Корея","Велика Британія"],
+ru:["Албания","Австрия","Бельгия","Болгария","Кипр","Чешская Республика","Дания","Финляндия","Франция","Германия","Греция","Венгрия","Италия","Казахстан","Лихтенштейн","Люксембург","Нидерланды","Норвегия","Польша","Португалия","Румыния","Словакия","Украина","Испания","Швеция","Швейцария","Турция","Южная Корея","Великобритания"],
+en:["Albania","Austria","Belgium","Bulgaria","Cyprus","Czech Republic","Denmark","Finland","France","Germany","Greece","Hungary","Italy","Kazakhstan","Liechtenstein","Luxembourg","Netherlands","Norway","Poland","Portugal","Romania","Slovakia","Ukraine","Spain","Sweden","Switzerland","Turkey","South Korea","United Kingdom"],
+pl:["Albania","Austria","Belgia","Bułgaria","Cypr","Czechy","Dania","Finlandia","Francja","Niemcy","Grecja","Węgry","Włochy","Kazachstan","Liechtenstein","Luksemburg","Holandia","Norwegia","Polska","Portugalia","Rumunia","Słowacja","Ukraina","Hiszpania","Szwecja","Szwajcaria","Turcja","Korea Południowa","Wielka Brytania"]
+};
+
+const who = {
+ua:[{e:"💼",h:"Підприємцям",s:"Масштабування"},{e:"👶",h:"Мамам в декреті",s:"Гнучкий графік"},{e:"💄",h:"Б'юті-спеціалістам",s:"Доп. дохід"},{e:"🌿",h:"Пенсіонерам",s:"Активність"},{e:"🥗",h:"Нутриціологам",s:"Якість"},{e:"💪",h:"Фітнес-тренерам",s:"Здоров'я"},{e:"🏠",h:"Домогосподаркам",s:"Власний заробіток"},{e:"📈",h:"Хто хоче більше",s:"Необмежений дохід"},{e:"📲",h:"Блогерам та SMM",s:"Монетизація"},{e:"🎓",h:"Студентам",s:"Без досвіду"}],
+ru:[{e:"💼",h:"Предпринимателям",s:"Масштабирование"},{e:"👶",h:"Мамам в декрете",s:"Гибкий график"},{e:"💄",h:"Бьюти-специалистам",s:"Доп. доход"},{e:"🌿",h:"Пенсионерам",s:"Активность"},{e:"🥗",h:"Нутрициологам",s:"Качество"},{e:"💪",h:"Фитнес-тренерам",s:"Здоровье"},{e:"🏠",h:"Домохозяйкам",s:"Свой заработок"},{e:"📈",h:"Кто хочет больше",s:"Неограниченный доход"},{e:"📲",h:"Блогерам и SMM",s:"Монетизация"},{e:"🎓",h:"Студентам",s:"Без опыта"}],
+en:[{e:"💼",h:"Entrepreneurs",s:"Scaling"},{e:"👶",h:"Moms on leave",s:"Flexible schedule"},{e:"💄",h:"Beauty specialists",s:"Extra income"},{e:"🌿",h:"Retirees",s:"Activity"},{e:"🥗",h:"Nutritionists",s:"Quality"},{e:"💪",h:"Fitness trainers",s:"Health"},{e:"🏠",h:"Housewives",s:"Own income"},{e:"📈",h:"Who wants more",s:"Unlimited income"},{e:"📲",h:"Bloggers &amp; SMM",s:"Monetization"},{e:"🎓",h:"Students",s:"No experience"}],
+pl:[{e:"💼",h:"Przedsiębiorcom",s:"Skalowanie"},{e:"👶",h:"Mamom na urlopie",s:"Elastyczny grafik"},{e:"💄",h:"Specjalistkom beauty",s:"Dodatkowy dochód"},{e:"🌿",h:"Emerytom",s:"Aktywność"},{e:"🥗",h:"Dietetykom",s:"Jakość"},{e:"💪",h:"Trenerom fitness",s:"Zdrowie"},{e:"🏠",h:"Gospodyniom domowym",s:"Własny dochód"},{e:"📈",h:"Tym, którzy chcą więcej",s:"Nieograniczony dochód"},{e:"📲",h:"Blogerom i SMM",s:"Monetyzacja"},{e:"🎓",h:"Studentom",s:"Bez doświadczenia"}]
+};
+
+const ctaBullets = {
+ua:["Гнучкий графік","Можливість реалізувати себе та заробляти","Підтримка та навчання","Безмежні можливості для розвитку"],
+ru:["Гибкий график","Возможность реализовать себя и зарабатывать","Поддержка и обучение","Безграничные возможности для развития"],
+en:["Flexible schedule","Opportunity to realize yourself and earn","Support and training","Unlimited opportunities for growth"],
+pl:["Elastyczny grafik","Możliwość realizacji siebie i zarabiania","Wsparcie i szkolenia","Nieograniczone możliwości rozwoju"]
+};
+
+let currentLang = localStorage.getItem('lang') || 'ua';
+
+function setLanguage(lang){
+currentLang = lang;
+localStorage.setItem('lang', lang);
+document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+const t = translations[lang];
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+const key = el.getAttribute('data-i18n');
+if(t[key] !== undefined) el.innerHTML = t[key];
+});
+renderProducts(lang);
+renderCountries(lang);
+renderWho(lang);
+renderCtaBullets(lang);
+document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang === lang));
+}
+
+function renderProducts(lang){
+const grid = document.getElementById('products-grid');
+grid.innerHTML = products[lang].map((p,i)=>`<div class="prod-item"><span class="prod-num">${String(i+1).padStart(2,'0')}</span><span class="prod-name">${p}</span></div>`).join('');
+}
+function renderCountries(lang){
+const grid = document.getElementById('countries-grid');
+grid.innerHTML = countries[lang].map(c=>`<div class="country-item">${c}</div>`).join('');
+}
+function renderWho(lang){
+const grid = document.getElementById('who-grid');
+grid.innerHTML = who[lang].map(w=>`<div class="who-item"><div class="who-emoji">${w.e}</div><h4>${w.h}</h4><span>${w.s}</span></div>`).join('');
+}
+function renderCtaBullets(lang){
+const ul = document.getElementById('cta-bullets');
+ul.innerHTML = ctaBullets[lang].map(b=>`<li>${b}</li>`).join('');
+}
+
+document.querySelectorAll('.lang-btn').forEach(b=>{
+b.addEventListener('click', ()=>setLanguage(b.dataset.lang));
+});
+
 window.addEventListener('load',()=>{
 setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1700);
+setLanguage(currentLang);
 });
 window.addEventListener('scroll',()=>{
 document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
@@ -754,56 +797,6 @@ const t=document.querySelector(a.getAttribute('href'));
 if(t)t.scrollIntoView({behavior:'smooth'});
 });
 });
-function goToAnketa(){
-document.getElementById('page1').classList.add('hidden');
-const p2=document.getElementById('page2');
-p2.classList.add('active');
-p2.classList.remove('anim-in');
-requestAnimationFrame(()=>{
-window.scrollTo({top:0,behavior:'instant'});
-requestAnimationFrame(()=>{
-p2.classList.add('anim-in');
-p2.querySelectorAll('.form-field').forEach((f,i)=>{
-f.style.opacity='0';f.style.transform='translateY(16px)';
-setTimeout(()=>{
-f.style.transition='opacity .5s ease, transform .5s ease';
-f.style.opacity='1';f.style.transform='none';
-},100+i*45);
-});
-});
-});
-}
-function goBack(){
-document.getElementById('page2').classList.remove('active','anim-in');
-document.getElementById('page1').classList.remove('hidden');
-window.scrollTo({top:0,behavior:'instant'});
-}
-async function submitForm(e){
-e.preventDefault();
-const btn=document.getElementById('submit-btn');
-btn.disabled=true;btn.textContent='Надсилання...';
-const data=new FormData(document.getElementById('anketa'));
-const obj=Object.fromEntries(data);
-try{
-const r=await fetch('https://api.web3forms.com/submit',{
-method:'POST',
-headers:{'Content-Type':'application/json','Accept':'application/json'},
-body:JSON.stringify(obj)
-});
-const json=await r.json();
-if(json.success){
-document.getElementById('anketa').style.display='none';
-document.getElementById('form-success').classList.add('show');
-window.scrollTo(0,0);
-} else {
-btn.disabled=false;btn.textContent='Надіслати анкету ✦';
-alert('Помилка надсилання. Спробуйте ще раз або напишіть в Instagram/Telegram.');
-}
-}catch{
-btn.disabled=false;btn.textContent='Надіслати анкету ✦';
-alert('Помилка підключення. Перевірте інтернет та спробуйте ще раз.');
-}
-}
 </script>
 </body>
 </html>
